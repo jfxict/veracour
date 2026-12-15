@@ -247,7 +247,7 @@ document.querySelector('[data-track-form]')?.addEventListener('submit',e=>{
      <span class="vc-offer-kicker">A PRIVATE INVITATION</span>
      <strong>20% OFF</strong>
      <span class="vc-offer-detail">YOUR FIRST ORDER</span>
-     <a href="collections.html" class="vc-offer-link">DISCOVER THE COLLECTION <span>↗</span></a>
+     <a href="collections.html" class="vc-offer-link">DISCOVER THE COLLECTION <span class="vc-arrow-icon" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="M5 15 15 5M6 5h9v9"/></svg></span></a>
    </div>`;
  if(sessionStorage.getItem('vc_offer_dismissed')!=='1'){
    document.body.appendChild(offer);
