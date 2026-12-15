@@ -105,7 +105,7 @@ function knitNormalMap() {
   const S = 256, c = document.createElement('canvas'); c.width = c.height = S;
   const x = c.getContext('2d');
   x.fillStyle = '#000'; x.fillRect(0, 0, S, S);
-  x.strokeStyle = '#fff'; x.lineWidth = 2.2; x.lineCap = 'round';
+  x.strokeStyle = '#fff'; x.lineWidth = 1.4; x.lineCap = 'round';
   const cw = 8, rh = 7;
   for (let col = 0; col < S / cw; col++) for (let row = -1; row < S / rh + 1; row++) {
     const cx = col * cw + cw / 2, cy = row * rh;
@@ -114,12 +114,12 @@ function knitNormalMap() {
   const h = x.getImageData(0, 0, S, S).data, out = x.createImageData(S, S);
   const H = (i, j) => h[(((j + S) % S) * S + ((i + S) % S)) * 4] / 255;
   for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) {
-    const dx = (H(i + 1, j) - H(i - 1, j)) * 1.6, dy = (H(i, j + 1) - H(i, j - 1)) * 1.6;
+    const dx = (H(i + 1, j) - H(i - 1, j)) * 0.9, dy = (H(i, j + 1) - H(i, j - 1)) * 0.9;
     const l = Math.hypot(dx, dy, 1), o = (j * S + i) * 4;
     out.data[o] = (-dx / l * 0.5 + 0.5) * 255; out.data[o + 1] = (dy / l * 0.5 + 0.5) * 255; out.data[o + 2] = (1 / l * 0.5 + 0.5) * 255; out.data[o + 3] = 255;
   }
   x.putImageData(out, 0, 0);
-  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 16; t.minFilter = THREE.LinearMipmapLinearFilter;
   return t;
 }
 
@@ -129,16 +129,16 @@ export function makeHQTee({ printUrl = PRINT_PNG, detail = 1 } = {}) {
   const outer = new THREE.MeshPhysicalMaterial({
     color: 0xf7f6f3, roughness: 0.93, metalness: 0,
     sheen: 1, sheenRoughness: 0.55, sheenColor: new THREE.Color(0xffffff),
-    normalMap: knit, normalScale: new THREE.Vector2(0.28, 0.28), side: THREE.FrontSide
+    normalMap: knit, normalScale: new THREE.Vector2(0.07, 0.07), side: THREE.FrontSide
   });
   const inner = new THREE.MeshStandardMaterial({ color: 0xcfcbc3, roughness: 1, side: THREE.BackSide, normalMap: knit, normalScale: new THREE.Vector2(0.2, 0.2) });
 
   const nu = Math.round(160 * detail), nv = Math.round(110 * detail);
-  const body = gridSurface((u, v) => bodyPoint(u * TAU, v), nu, nv, true, [14, 10]);
+  const body = gridSurface((u, v) => bodyPoint(u * TAU, v), nu, nv, true, [7, 5]);
   g.add(new THREE.Mesh(body, outer), new THREE.Mesh(body, inner));
 
   for (const side of [-1, 1]) {
-    const sl = gridSurface((u, t) => sleevePoint(side, t, u * TAU), Math.round(56 * detail), Math.round(26 * detail), true, [5, 3], true);
+    const sl = gridSurface((u, t) => sleevePoint(side, t, u * TAU), Math.round(56 * detail), Math.round(26 * detail), true, [2.5, 1.5], true);
     g.add(new THREE.Mesh(sl, outer), new THREE.Mesh(sl, inner));
   }
 

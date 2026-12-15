@@ -950,3 +950,9 @@ section.arrival-v31.yacht-ocean-passage{height:auto!important;min-height:0!impor
 /* V31 — product page */
 .garment-3d-viewer:after{content:none}            /* label claimed "real-time fabric motion"; the model no longer simulates cloth */
 .sizes .size-option{min-width:44px;min-height:44px}
+
+/* V34 — product 3D: premium black stage (the white tee is lit by a single spotlight inside the scene) */
+.product-stage .detail-image.white,.product-stage .garment-3d-viewer{background:radial-gradient(ellipse 60% 55% at 50% 58%,#161616 0%,#0a0a0a 55%,#050505 100%)}
+.product-stage:has(.garment-3d-viewer){background:#050505}
+.product-stage:has(.garment-3d-viewer):after{display:none}
+.garment-3d-viewer canvas{filter:none}

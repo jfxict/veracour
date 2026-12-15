@@ -56,6 +56,24 @@ function startViewer(root){
  const rim=new THREE.DirectionalLight(0xffffff,2.35);rim.position.set(2.8,2.2,-4.5);scene.add(rim);
  const top=new THREE.SpotLight(0xf4ead8,34,16,Math.PI/5,.55,1.5);top.position.set(-1,5,3);scene.add(top);top.target.position.set(0,0,0);scene.add(top.target);
  let garment;if(kind==='tee'&&tone==='white'){garment=makeHQTee();garment.userData.fabricMeshes=[];garment.scale.setScalar(1.12);garment.position.y=.02;}else{garment=makeGarment(kind,tone);garment.scale.setScalar(kind==='pants'?.92:1.04);}scene.add(garment);
+ // V34 — premium black stage: one white spotlight from above, floor pool, faint beam, contact shadow.
+ if(kind==='tee'&&tone==='white'){
+  scene.traverse(o=>{if(o.isHemisphereLight){o.intensity=.38;o.color.set(0xffffff);o.groundColor.set(0x050505)}});
+  softbox.color.set(0xffffff);softbox.intensity=.55;fill.intensity=.18;rim.intensity=3.1;rim.color.set(0xffffff);
+  top.visible=false;
+  const spot=new THREE.SpotLight(0xffffff,95,14,.36,.55,1.2);spot.position.set(0,5.6,1.4);spot.target.position.set(0,-.2,0);scene.add(spot,spot.target);
+  const glowTex=(inner,outer)=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');const g=x.createRadialGradient(128,128,0,128,128,128);g.addColorStop(0,inner);g.addColorStop(.55,'rgba(255,255,255,.10)');g.addColorStop(1,outer);x.fillStyle=g;x.fillRect(0,0,256,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t};
+  const pool=new THREE.Mesh(new THREE.CircleGeometry(1,64),new THREE.MeshBasicMaterial({map:glowTex('rgba(255,255,255,.55)','rgba(255,255,255,0)'),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+  pool.rotation.x=-Math.PI/2;pool.scale.set(2.3,1.5,1);pool.position.set(0,-1.62,0);scene.add(pool);
+  const shadowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(0,0,0,.75)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
+  const contact=new THREE.Mesh(new THREE.CircleGeometry(1,48),new THREE.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false}));
+  contact.rotation.x=-Math.PI/2;contact.scale.set(1.15,.32,1);contact.position.set(0,-1.61,0);scene.add(contact);
+  const beamTex=(()=>{const c=document.createElement('canvas');c.width=4;c.height=256;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'rgba(255,255,255,.0)');g.addColorStop(.25,'rgba(255,255,255,.16)');g.addColorStop(1,'rgba(255,255,255,.02)');x.fillStyle=g;x.fillRect(0,0,4,256);const t=new THREE.CanvasTexture(c);return t})();
+  const beam=new THREE.Mesh(new THREE.CylinderGeometry(.18,2.1,7.2,48,1,true),new THREE.MeshBasicMaterial({map:beamTex,transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,opacity:.55}));
+  beam.position.set(0,2.0,-.6);scene.add(beam);
+  renderer.toneMappingExposure=1.08;
+ }
+
  // Load the approved generated GLB when available; keep the local procedural model as a resilient fallback.
  if(root.dataset.model){
   const loader=new GLTFLoader();
@@ -73,6 +91,7 @@ function startViewer(root){
   },undefined,(err)=>console.warn('VÉRACOUR GLB unavailable; using procedural fallback.',err));
  }
  const floor=new THREE.Mesh(new THREE.CircleGeometry(1.5,64),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.18}));floor.scale.set(1.8,.23,1);floor.position.set(0,-1.7,-.3);scene.add(floor);
+ if(kind==='tee'&&tone==='white')floor.visible=false;
  let down=false,lastX=0,lastY=0,targetY=0,targetX=0,velocity=0,lastT=performance.now();const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  root.addEventListener('garment-view',e=>{targetY=e.detail.view==='angle'?Math.PI*.22:e.detail.view==='back'?Math.PI:0;targetX=0;velocity=0;});
  root.addEventListener('pointerdown',e=>{down=true;lastX=e.clientX;lastY=e.clientY;root.setPointerCapture(e.pointerId);root.classList.add('is-dragging')});
