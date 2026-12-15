@@ -956,3 +956,9 @@ section.arrival-v31.yacht-ocean-passage{height:auto!important;min-height:0!impor
 .product-stage:has(.garment-3d-viewer){background:#050505}
 .product-stage:has(.garment-3d-viewer):after{display:none}
 .garment-3d-viewer canvas{filter:none}
+
+/* V34 — touch targets ≥ 44px (mobile menu, 3D view controls, bag quantity/remove) */
+@media(max-width:850px){.header nav a{display:flex;align-items:center;min-height:44px;width:100%}}
+.stage-controls button{min-height:44px;min-width:44px;padding-left:8px;padding-right:8px}
+.quantity button{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.remove{min-height:44px;padding:0 4px}
