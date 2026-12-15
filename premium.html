@@ -28,7 +28,15 @@ body.premium-unboxing{margin:0;background:radial-gradient(ellipse at 50% 62%,#19
 .unbox-back-link{position:fixed;right:28px;bottom:25px;z-index:4;font-size:8px;letter-spacing:.17em;color:#ddd;text-decoration:none;border-bottom:1px solid #777;padding-bottom:8px}
 @media(max-width:700px){.unbox-section{align-items:flex-end;padding:0 8vw 12vh;min-height:95vh}.unbox-section.r{justify-content:flex-start;text-align:left}.unbox-progress{left:8px}.unbox-topline{top:80px}.unbox-card{max-width:22rem}.unbox-card h1{font-size:clamp(3.1rem,17vw,5rem)}}
 @media(prefers-reduced-motion:reduce){.unbox-card{transition:none}html{scroll-behavior:auto}}
-#unbox-error{display:none;position:fixed;inset:0;z-index:2;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:2rem;text-align:center;color:#a7a39b;background:#080808}#unbox-error img{max-width:min(720px,90vw);height:auto}#unbox-error p{font-size:.85rem;margin:0}#unbox-error.show{display:flex}</style></head>
+#unbox-error{display:none;position:fixed;inset:0;z-index:2;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:2rem;text-align:center;color:#a7a39b;background:#080808}#unbox-error img{max-width:min(720px,90vw);height:auto}#unbox-error p{font-size:.85rem;margin:0}#unbox-error.show{display:flex}
+/* V34 — overlap fixes: the breadcrumb scrolls with the page (it sat over headings when fixed);
+   on phones and tablets the "Discover the piece" link gets its own row at the end instead of floating over copy. */
+.unbox-topline{position:absolute}
+@media(max-width:1100px){
+ .unbox-back-link{position:relative;right:auto;bottom:auto;z-index:1;display:flex;align-items:center;justify-content:center;width:max-content;min-height:44px;margin:0 auto 3.2rem;padding:0 4px;border-bottom:1px solid #777}
+ .unbox-fine{padding-bottom:1.4rem}
+}
+</style></head>
 <body class="premium-unboxing">
 <header class="header"><button class="menu-toggle" aria-label="Open menu">☰</button><a class="wordmark" href="index.html">VÉRACOUR<span>MAISON DU VOYAGE PRIVÉ</span></a><nav><a href="collections.html">The Piece</a><a href="house.html">The House</a><a class="active" href="premium.html">Premium</a><a href="contact.html">Contact</a></nav><div class="header-actions"><a href="bag.html">Bag <b data-cart-count>0</b></a></div></header>
 <canvas id="unboxing-canvas" aria-label="Interactive 3D VÉRACOUR presentation box unboxing"></canvas><div class="unbox-progress"><i id="unbox-progress-fill"></i></div><div class="unbox-topline">VÉRACOUR / THE FIRST PIECE</div>
