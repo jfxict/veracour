@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="White private jet">
+<defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e9e9e6"/><stop offset="1" stop-color="#a9acae"/></linearGradient>
+<linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcdcda"/><stop offset="1" stop-color="#8d9194"/></linearGradient></defs>
+<path d="M240 168 L330 238 L392 238 L338 166Z" fill="url(#w)"/>
+<path d="M92 146 L48 66 L108 66 L170 138Z" fill="url(#b)"/>
+<path d="M104 152 L70 120 L124 120 L168 148Z" fill="url(#w)"/>
+<rect x="128" y="108" width="86" height="26" rx="13" fill="url(#w)"/>
+<path d="M54 156 C54 142 112 128 300 126 L478 128 C540 131 586 146 604 158 C584 168 540 176 478 178 L300 180 C112 182 54 170 54 156Z" fill="url(#b)"/>
+<path d="M500 144 L562 150 L538 158 L496 154Z" fill="#171c21"/>
+<g fill="#171c21"><rect x="236" y="146" width="14" height="9" rx="4.5"/><rect x="258" y="146" width="14" height="9" rx="4.5"/><rect x="280" y="146" width="14" height="9" rx="4.5"/><rect x="302" y="146" width="14" height="9" rx="4.5"/><rect x="324" y="146" width="14" height="9" rx="4.5"/><rect x="346" y="146" width="14" height="9" rx="4.5"/><rect x="368" y="146" width="14" height="9" rx="4.5"/><rect x="390" y="146" width="14" height="9" rx="4.5"/><rect x="412" y="146" width="14" height="9" rx="4.5"/></g>
+<path d="M120 164 C260 168 420 168 590 160" stroke="#9aa0a4" stroke-width="2" fill="none"/>
+</svg>

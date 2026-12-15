@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>The Unboxing — VÉRACOUR</title>
+<meta name="description" content="A scroll-driven 3D unboxing of the VÉRACOUR Natural Selection Tee.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+:root{--bg:#080808;--fg:#f0eee9;--muted:#a7a39b;--silver:#c9c9c9}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body.premium-unboxing{margin:0;background:radial-gradient(ellipse at 50% 62%,#191919 0%,var(--bg) 66%);color:var(--fg);font-family:Jost,system-ui,sans-serif;font-weight:300}
+.premium-unboxing .header{position:absolute;top:0;left:0;right:0;background:transparent;border:0;z-index:10}
+.premium-unboxing .header nav a,.premium-unboxing .header-actions a{color:#d8d6d1}
+#unboxing-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:auto;touch-action:pan-y}
+.unbox-section{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;padding:90px 7vw 40px;pointer-events:none}
+.unbox-section.r{justify-content:flex-end;text-align:right}
+.unbox-card{max-width:27rem;opacity:.12;transform:translateY(22px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.unbox-card.in{opacity:1;transform:translateY(0)}
+.unbox-index{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.5rem;color:var(--silver)}
+.unbox-card h1,.unbox-card h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;margin:.15em 0 .3em;line-height:1.02}
+.unbox-card h1{font-size:clamp(3.4rem,10vw,8rem);letter-spacing:.01em}
+.unbox-card h2{font-size:clamp(2.2rem,5.2vw,4rem)}
+.unbox-card p{color:var(--muted);line-height:1.75;font-size:1rem;margin:0}
+.unbox-hint{margin-top:2rem!important;font-size:.8rem!important;letter-spacing:.15em;color:#d0cec8!important}
+.unbox-progress{position:fixed;left:18px;top:50%;transform:translateY(-50%);width:1px;height:120px;background:#ffffff26;z-index:3}
+.unbox-progress i{display:block;width:100%;height:0;background:#e5e2dc}
+.unbox-fine{position:relative;z-index:1;text-align:center;padding:0 0 3rem;font-size:.72rem;letter-spacing:.15em;color:#777}
+.unbox-topline{position:fixed;z-index:3;top:92px;left:7vw;font-size:8px;letter-spacing:.22em;color:#999;pointer-events:none}
+.unbox-back-link{position:fixed;right:28px;bottom:25px;z-index:4;font-size:8px;letter-spacing:.17em;color:#ddd;text-decoration:none;border-bottom:1px solid #777;padding-bottom:8px}
+@media(max-width:700px){.unbox-section{align-items:flex-end;padding:0 8vw 12vh;min-height:95vh}.unbox-section.r{justify-content:flex-start;text-align:left}.unbox-progress{left:8px}.unbox-topline{top:80px}.unbox-card{max-width:22rem}.unbox-card h1{font-size:clamp(3.1rem,17vw,5rem)}}
+@media(prefers-reduced-motion:reduce){.unbox-card{transition:none}html{scroll-behavior:auto}}
+#unbox-error{display:none;position:fixed;inset:0;z-index:2;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:2rem;text-align:center;color:#a7a39b;background:#080808}#unbox-error img{max-width:min(720px,90vw);height:auto}#unbox-error p{font-size:.85rem;margin:0}#unbox-error.show{display:flex}</style></head>
+<body class="premium-unboxing">
+<header class="header"><button class="menu-toggle" aria-label="Open menu">☰</button><a class="wordmark" href="index.html">VÉRACOUR<span>MAISON DU VOYAGE PRIVÉ</span></a><nav><a href="collections.html">The Piece</a><a href="house.html">The House</a><a class="active" href="premium.html">Premium</a><a href="contact.html">Contact</a></nav><div class="header-actions"><a href="bag.html">Bag <b data-cart-count>0</b></a></div></header>
+<canvas id="unboxing-canvas" aria-label="Interactive 3D VÉRACOUR presentation box unboxing"></canvas><div class="unbox-progress"><i id="unbox-progress-fill"></i></div><div class="unbox-topline">VÉRACOUR / THE FIRST PIECE</div>
+<section class="unbox-section"><div class="unbox-card in"><div class="unbox-index">VÉRACOUR</div><h1>The first<br><i>piece.</i></h1><p>A considered first impression. Scroll to discover the Natural Selection Tee, one layer at a time.</p><p class="unbox-hint">SCROLL TO UNWRAP · DRAG TO ROTATE</p></div></section><section class="unbox-section r"><div class="unbox-card"><div class="unbox-index">I.</div><h2>The presentation box</h2><p>A rigid matte-black box, made to hold its form. A quiet VÉRACOUR wordmark sits at the centre.</p></div></section><section class="unbox-section"><div class="unbox-card"><div class="unbox-index">II.</div><h2>The reveal</h2><p>The lid lifts away to reveal a considered arrangement, finished in monochrome.</p></div></section><section class="unbox-section r"><div class="unbox-card"><div class="unbox-index">III.</div><h2>The tissue</h2><p>Soft white tissue, folded around the garment.</p></div></section><section class="unbox-section"><div class="unbox-card"><div class="unbox-index">IV.</div><h2>Natural Selection</h2><p>A pure white heavyweight cotton tee. The handwritten graphic sits on the front; the back remains completely blank.</p></div></section><section class="unbox-section r"><div class="unbox-card"><div class="unbox-index">V.</div><h2>The finishing detail</h2><p>A matte-black hang tag carries the VÉRACOUR name, the piece and its fabric.</p></div></section>
+<div class="unbox-fine">NATURAL SELECTION · PURE WHITE COTTON · VÉRACOUR</div>
+<a class="unbox-back-link" href="product.html?id=natural-selection-tee">DISCOVER THE PIECE ↗</a>
+<div id="unbox-error" role="status"><img src="assets/veracour-packaging-fallback.webp" alt="VÉRACOUR presentation box, static image"><p>The interactive 3D view is unavailable here. Showing a still image instead.</p></div>
+<script defer src="assets/build/premium-scene.bundle.js" onerror="document.getElementById('unbox-error').classList.add('show')"></script><script src="assets/site.js"></script>
+</body></html>
